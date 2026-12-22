@@ -12,6 +12,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MovieApp">
         <activity
+            android:name=".ui.screens.movies.MoviesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.screens.genres.GenresActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.screens.details.DetailActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
