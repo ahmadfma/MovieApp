@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -59,7 +60,11 @@ fun MoviesScreen(
     }
     LaunchedEffect(genreId) { viewModel.loadMovies(genreId) }
     LaunchedEffect(shouldLoadMore) { if (shouldLoadMore) viewModel.loadNextPage() }
-    Column(Modifier.fillMaxSize()) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .safeDrawingPadding()
+    ) {
         AppTopBar(genreName, onBack)
         when {
             state.isLoading -> LoadingIndicator()
@@ -89,6 +94,7 @@ fun MoviesScreen(
 
 @Composable
 private fun MovieRow(movie: Movie, onClick: () -> Unit) {
+    Log.d("Moview", "MovieRow: $movie")
     Card(
         Modifier
             .fillMaxWidth()

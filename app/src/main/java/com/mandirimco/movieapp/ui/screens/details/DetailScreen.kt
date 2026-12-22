@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -33,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -67,7 +69,11 @@ fun DetailScreen(
     }
     LaunchedEffect(movieId) { viewModel.loadMovie(movieId) }
     LaunchedEffect(shouldLoadMore) { if (shouldLoadMore) viewModel.loadNextReviewsPage() }
-    Column(Modifier.fillMaxSize()) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .safeDrawingPadding()
+    ) {
         AppTopBar(stringResource(R.string.movie_details), onBack)
         when {
             detailsState.isLoading -> LoadingIndicator()
@@ -186,7 +192,7 @@ private fun MovieHero(movie: MovieDetails, trailerKey: String?) {
                 items(movie.genres, key = { it.id }) {
                     AssistChip(
                         onClick = {},
-                        label = { Text(it.name) })
+                        label = { Text(it.name, style = MaterialTheme.typography.bodySmall, color = Color.Gray) }, )
                 }
             }
             Text(
@@ -200,9 +206,11 @@ private fun MovieHero(movie: MovieDetails, trailerKey: String?) {
 
 @Composable
 private fun ReviewCard(review: Review) {
-    Card(Modifier
-        .padding(horizontal = 20.dp, vertical = 6.dp)
-        .fillMaxWidth()) {
+    Card(
+        Modifier
+            .padding(horizontal = 20.dp, vertical = 6.dp)
+            .fillMaxWidth()
+    ) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
