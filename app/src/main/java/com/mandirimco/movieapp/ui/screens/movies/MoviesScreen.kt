@@ -51,17 +51,37 @@ fun MoviesScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     val listState = rememberLazyListState()
-    val shouldLoadMore by remember { derivedStateOf { (listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= state.movies.lastIndex - 3 } }
+    val shouldLoadMore by remember {
+        derivedStateOf {
+            (listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index
+                ?: 0) >= state.movies.lastIndex - 3
+        }
+    }
     LaunchedEffect(genreId) { viewModel.loadMovies(genreId) }
     LaunchedEffect(shouldLoadMore) { if (shouldLoadMore) viewModel.loadNextPage() }
     Column(Modifier.fillMaxSize()) {
         AppTopBar(genreName, onBack)
         when {
             state.isLoading -> LoadingIndicator()
-            state.error != null && state.movies.isEmpty() -> ErrorContent(state.error) { viewModel.loadMovies(genreId, forceRefresh = true) }
-            else -> LazyColumn(state = listState, contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            state.error != null && state.movies.isEmpty() -> ErrorContent(state.error) {
+                viewModel.loadMovies(
+                    genreId,
+                    forceRefresh = true
+                )
+            }
+
+            else -> LazyColumn(
+                state = listState,
+                contentPadding = PaddingValues(20.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
                 items(state.movies, key = Movie::id) { MovieRow(it) { onMovieSelected(it.id) } }
-                item { if (state.isLoadingMore) LoadingIndicator(Modifier.padding(12.dp)) else if (state.error != null) InlineRetry(state.error, viewModel::loadNextPage) }
+                item {
+                    if (state.isLoadingMore) LoadingIndicator(Modifier.padding(12.dp)) else if (state.error != null) InlineRetry(
+                        state.error,
+                        viewModel::loadNextPage
+                    )
+                }
             }
         }
     }
@@ -69,24 +89,53 @@ fun MoviesScreen(
 
 @Composable
 private fun MovieRow(movie: Movie, onClick: () -> Unit) {
-    Card(Modifier
-        .fillMaxWidth()
-        .clickable(onClick = onClick)) {
-        Row(Modifier
-            .padding(12.dp)
-            .height(142.dp)) {
-            AsyncImage(movie.posterUrl, contentDescription = null, modifier = Modifier
-                .width(96.dp)
-                .fillMaxSize()
-                .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.secondaryContainer), contentScale = ContentScale.Crop)
-            Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.SpaceBetween) {
+    Card(
+        Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+    ) {
+        Row(
+            Modifier
+                .padding(12.dp)
+                .height(142.dp)
+        ) {
+            AsyncImage(
+                movie.posterUrl,
+                contentDescription = null,
+                modifier = Modifier
+                    .width(96.dp)
+                    .fillMaxSize()
+                    .clip(MaterialTheme.shapes.medium)
+                    .background(MaterialTheme.colorScheme.secondaryContainer),
+                contentScale = ContentScale.Crop
+            )
+            Column(
+                Modifier.padding(start = 16.dp),
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
                 Column {
-                    Text(movie.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(movie.releaseDate.take(4).ifBlank { stringResource(R.string.release_date_unavailable) }, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                    Text(
+                        movie.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        movie.releaseDate.take(4)
+                            .ifBlank { stringResource(R.string.release_date_unavailable) },
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
                 }
                 Rating(movie.rating, movie.voteCount)
-                Text(movie.overview.ifBlank { stringResource(R.string.synopsis_unavailable) }, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    movie.overview.ifBlank { stringResource(R.string.synopsis_unavailable) },
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }

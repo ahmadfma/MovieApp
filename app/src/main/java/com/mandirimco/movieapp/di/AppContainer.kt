@@ -7,6 +7,9 @@ import com.mandirimco.movieapp.data.source.remote.MovieRemoteDataSource
 import com.mandirimco.movieapp.domain.repositories.MovieRepository
 import com.mandirimco.movieapp.domain.usecase.DiscoverMoviesUseCase
 import com.mandirimco.movieapp.domain.usecase.GetGenresUseCase
+import com.mandirimco.movieapp.domain.usecase.GetMovieDetailUseCase
+import com.mandirimco.movieapp.domain.usecase.GetMovieReviewsUseCase
+import com.mandirimco.movieapp.domain.usecase.GetMovieTrailerUseCase
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -38,5 +41,8 @@ object AppContainer {
 
     val getGenresUseCase: GetGenresUseCase by lazy { GetGenresUseCase(movieRepository) }
     val discoverMoviesUseCase: DiscoverMoviesUseCase by lazy { DiscoverMoviesUseCase(movieRepository) }
+    val getMovieDetailUseCase: GetMovieDetailUseCase by lazy { GetMovieDetailUseCase(movieRepository) }
+    val getMovieReviewsUseCase: GetMovieReviewsUseCase by lazy { GetMovieReviewsUseCase(movieRepository) }
+    val getMovieTrailerUseCase: GetMovieTrailerUseCase by lazy { GetMovieTrailerUseCase(movieRepository) }
 
 }

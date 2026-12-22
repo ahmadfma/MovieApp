@@ -41,9 +41,21 @@ fun GenresScreen(
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.padding(horizontal = 20.dp)) {
             Spacer(Modifier.height(28.dp))
-            Text(stringResource(R.string.genres_brand), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Black)
-            Text(stringResource(R.string.genres_headline), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Black)
-            Text(stringResource(R.string.genres_subtitle), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp, bottom = 24.dp))
+            Text(
+                stringResource(R.string.genres_brand),
+                color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.Black
+            )
+            Text(
+                stringResource(R.string.genres_headline),
+                style = MaterialTheme.typography.displaySmall,
+                fontWeight = FontWeight.Black
+            )
+            Text(
+                stringResource(R.string.genres_subtitle),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp, bottom = 24.dp)
+            )
             when {
                 state.isLoading -> LoadingIndicator()
                 state.error != null -> ErrorContent(state.error) { viewModel.loadGenres(forceRefresh = true) }
@@ -55,12 +67,27 @@ fun GenresScreen(
 
 @Composable
 private fun GenreGrid(genres: List<Genre>, onGenreSelected: (Genre) -> Unit) {
-    LazyVerticalGrid(GridCells.Fixed(2), contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    LazyVerticalGrid(
+        GridCells.Fixed(2),
+        contentPadding = PaddingValues(bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
         items(genres, key = Genre::id) { genre ->
-            Card(Modifier.fillMaxWidth().height(104.dp).clickable { onGenreSelected(genre) }, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
+            Card(
+                Modifier
+                    .fillMaxWidth()
+                    .height(104.dp)
+                    .clickable { onGenreSelected(genre) },
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+            ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.SpaceBetween) {
                     Text("✦", color = MaterialTheme.colorScheme.primary)
-                    Text(genre.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(
+                        genre.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
         }

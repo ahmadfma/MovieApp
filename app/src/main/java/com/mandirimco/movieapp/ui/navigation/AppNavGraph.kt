@@ -12,9 +12,11 @@ import com.mandirimco.movieapp.ui.screens.movies.MoviesScreen
 private object Route {
     const val genres = "genres"
     const val movies = "movies/{genreId}/{genreName}"
-    const val details = "details"
+    const val Details = "details/{movieId}"
 
     fun movies(genreId: Int, genreName: String) = "movies/$genreId/${Uri.encode(genreName)}"
+
+    fun details(movieId: Int) = "details/$movieId"
 }
 
 @Composable
@@ -25,8 +27,7 @@ fun AppNavGraph() {
             GenresScreen(
                 onGenreSelected = {
                     navController.navigate(Route.movies(it.id, it.name))
-                }
-            )
+                })
         }
         composable(Route.movies) { entry ->
             val genreId = entry.arguments?.getString("genreId")?.toIntOrNull() ?: return@composable
@@ -35,12 +36,14 @@ fun AppNavGraph() {
                 Uri.decode(entry.arguments?.getString("genreName").orEmpty()),
                 onBack = navController::popBackStack,
                 onMovieSelected = {
-
-                }
-            )
+                    navController.navigate(
+                        Route.details(it)
+                    )
+                })
         }
-        composable(Route.details) {
-            DetailScreen()
+        composable(Route.Details) { entry ->
+            val movieId = entry.arguments?.getString("movieId")?.toIntOrNull() ?: return@composable
+            DetailScreen(movieId, onBack = navController::popBackStack)
         }
     }
 }
