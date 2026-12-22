@@ -13,11 +13,7 @@ val localProperties = Properties().apply {
 
 android {
     namespace = "com.mandirimco.movieapp"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.mandirimco.movieapp"
@@ -37,6 +33,11 @@ android {
             "BASE_URL",
             "\"${localProperties.getProperty("BASE_URL", "")}\""
         )
+        buildConfigField(
+            "String",
+            "IMAGE_BASE_URL",
+            "\"${localProperties.getProperty("IMAGE_BASE_URL", "")}\""
+        )
     }
 
     buildTypes {
@@ -54,6 +55,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

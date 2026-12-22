@@ -3,6 +3,8 @@ package com.mandirimco.movieapp.data.network
 import com.mandirimco.movieapp.data.models.GenreResponse
 import com.mandirimco.movieapp.data.models.MovieDetailsDto
 import com.mandirimco.movieapp.data.models.MoviesResponse
+import com.mandirimco.movieapp.data.models.ReviewsResponse
+import com.mandirimco.movieapp.data.models.VideosResponse
 import retrofit2.http.GET
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -29,11 +31,11 @@ interface MovieApiDao {
         @Path("movieId") movieId: Int,
         @Query("api_key") apiKey: String,
         @Query("page") page: Int,
-    )
+    ): ReviewsResponse
 
     @GET("movie/{movieId}/videos")
     suspend fun getVideos(
         @Path("movieId") movieId: Int,
         @Query("api_key") apiKey: String,
-    )
+    ): VideosResponse
 }
