@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">MovieApp</string>
+    <string name="genres_brand">CINEMATIC</string>
+    <string name="genres_headline">Find your next\nfavorite film.</string>
+    <string name="genres_subtitle">Explore films curated by the stories you love.</string>
+    <string name="try_again">Try again</string>
+    <string name="error_generic">Something went wrong.</string>
+    <string name="title_activity_tes">TesActivity</string>
 </resources>

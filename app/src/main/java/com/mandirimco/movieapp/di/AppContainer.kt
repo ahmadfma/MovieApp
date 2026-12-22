@@ -5,12 +5,13 @@ import com.mandirimco.movieapp.data.network.MovieApiDao
 import com.mandirimco.movieapp.data.repositories.MovieRepositoryImpl
 import com.mandirimco.movieapp.data.source.remote.MovieRemoteDataSource
 import com.mandirimco.movieapp.domain.repositories.MovieRepository
+import com.mandirimco.movieapp.domain.usecase.GetGenresUseCase
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
-class AppContainer {
+object AppContainer {
 
     private val httpClient: OkHttpClient by lazy {
         OkHttpClient.Builder().apply {
@@ -33,5 +34,7 @@ class AppContainer {
 
     private val movieRemoteDataSource: MovieRemoteDataSource by lazy { MovieRemoteDataSource(apiDao) }
     private val movieRepository: MovieRepository by lazy { MovieRepositoryImpl(movieRemoteDataSource) }
+
+    val getGenresUseCase: GetGenresUseCase by lazy { GetGenresUseCase(movieRepository) }
 
 }
