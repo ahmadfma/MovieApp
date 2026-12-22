@@ -16,7 +16,6 @@ data class GenresUiState(
     val error: String? = null,
 )
 
-/** Owns only the state and actions required by the genres destination. */
 class GenresViewModel(
     private val getGenres: GetGenresUseCase = AppContainer.getGenresUseCase,
 ) : ViewModel() {

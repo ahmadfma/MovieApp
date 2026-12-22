@@ -5,5 +5,11 @@
     <string name="genres_subtitle">Explore films curated by the stories you love.</string>
     <string name="try_again">Try again</string>
     <string name="error_generic">Something went wrong.</string>
-    <string name="title_activity_tes">TesActivity</string>
+    <string name="back">Back</string>
+    <string name="error_load_more">Unable to load more.</string>
+    <string name="retry">Retry</string>
+    <string name="rating_with_vote_count">%1$.1f (%2$d)</string>
+    <string name="rating_without_vote_count">%1$.1f</string>
+    <string name="synopsis_unavailable">No synopsis available.</string>
+    <string name="release_date_unavailable">Release date unavailable</string>
 </resources>
